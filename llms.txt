@@ -12,6 +12,7 @@
 - [Xsatori Labs](https://xsatorilabs.net): Phoenix software studio that builds apps, marketplaces, blockchain products and internal business software, for a fee or as a selective cash-and-equity venture partner. Also shown at https://t47group.com/xlabs/
 - [Hookah Royale](https://hookahroyale.com): Social card-game lounge (Kon Khan, 31, Texas Hold'em, Blackjack) for web and mobile.
 - [Xsatori](https://xsatori.com): Sports-investing marketplace for trading positions on games and athletes.
+- [SportsView](https://sportsview.tech): Sports market intelligence for NBA and NFL lines, developed by Xsatori Labs. Research and analytics only, no wagering. Android app on Google Play; iOS in review.
 - [FLAT Staffing](https://www.flatstaffing.com): Front Line All Temps, a Phoenix staffing company for warehouse, automotive, auto auction and general labor work.
 - [Nino Mihilli](https://www.ninomihilli.com): Founder's personal site on entrepreneurship and faith-driven leadership.
 
