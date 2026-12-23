@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Size a market with free government data before you build — T47 Group</title>
+<meta name="description" content="How to use Census County Business Patterns, Nonemployer Statistics, the Economic Census and BLS QCEW to count competitors and customers in a market like Maricopa County." />
+<link rel="canonical" href="https://t47group.com/blog/size-a-market-with-census-data/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Size a market with free government data before you build — T47 Group" />
+<meta property="og:description" content="How to use Census County Business Patterns, Nonemployer Statistics, the Economic Census and BLS QCEW to count competitors and customers in a market like Maricopa County." />
+<meta property="og:url" content="https://t47group.com/blog/size-a-market-with-census-data/" />
+<meta property="og:site_name" content="T47 Group" />
+<meta property="og:image" content="https://t47group.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://t47group.com/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Size a market with free government data before you build — T47 Group" />
+<meta name="twitter:description" content="How to use Census County Business Patterns, Nonemployer Statistics, the Economic Census and BLS QCEW to count competitors and customers in a market like Maricopa County." />
+<link rel="alternate" type="application/rss+xml" title="T47 Group — Insights" href="https://t47group.com/rss.xml" />
+<style>:root{--bg:#0a0a0c;--bg2:#101013;--ink:#f3f1ea;--muted:#a5a08f;--faint:#6f6a5c;--line:rgba(255,255,255,.09);--card:rgba(255,255,255,.03);--accent:#c9a24b;--accent2:#e6c876;--prose:#d9d6cc;--serif:Georgia,'Times New Roman',ui-serif,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(900px 520px at 82% -12%, rgba(201,162,75,.14), transparent 62%),radial-gradient(760px 520px at -5% 8%, rgba(138,151,168,.08), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,10,12,.74);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0a0c;background:linear-gradient(135deg,#e6c876,#c9a24b);box-shadow:0 10px 30px rgba(201,162,75,.32)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0a0c}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#e6c876,#c9a24b);color:#0a0a0c;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(201,162,75,.32)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0a0c;background:linear-gradient(135deg,#e6c876,#c9a24b)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(201,162,75,.10),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Size a market with free government data before you build", "description": "How to use Census County Business Patterns, Nonemployer Statistics, the Economic Census and BLS QCEW to count competitors and customers in a market like Maricopa County.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "url": "https://t47group.com/blog/size-a-market-with-census-data/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://t47group.com/blog/size-a-market-with-census-data/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder & Managing Partner, T47 Group", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://t47group.com/#org", "name": "T47 Group", "url": "https://t47group.com/", "logo": "https://t47group.com/apple-touch-icon.png", "sameAs": ["https://xsatorilabs.net", "https://www.flatstaffing.com", "https://www.ninomihilli.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder & Managing Partner, T47 Group", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Strategy, Market Research, Data", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://t47group.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://t47group.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Size a market with free government data before you build", "item": "https://t47group.com/blog/size-a-market-with-census-data/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://t47group.com/">
+    <div class="logo">T47</div>
+    <div>T47 Group <small>Holding Company</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://t47group.com/#portfolio">Portfolio</a><a href="https://t47group.com/#about">About</a><a href="https://t47group.com/xlabs/">Xsatori Labs</a><a href="https://t47group.com/#contact">Contact</a>
+    <a class="on" href="https://t47group.com/blog/">Insights</a>
+    <a class="btn" href="https://t47group.com/#contact">Get in touch</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Strategy</span>
+  <h1>Size a market with free government data before you build</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-23">December 23, 2026</time>
+  <span class="dot">·</span><span>4 min read</span></div>
+</div>
+<div class="wrap"><article><p>Before we start a new venture or push an existing one into a new market, we want to answer a few basic questions. How many businesses already do this here? How big are they? How many potential customers are there? Is the market growing or shrinking?</p>
+<p>Many owners skip those questions or answer them with a guess. Others pay for market research reports. Much of what you need is available for free, from the federal government, and most owners have never looked at it.</p>
+<p>Here are the datasets we start with, what each one shows, and how to use them for a market like Maricopa County.</p>
+<h2>Start by finding your industry code</h2>
+<p>Almost every federal business dataset is organized by the North American Industry Classification System, or NAICS. Before you look anything up, find the codes for your own industry and for the industries you sell to.</p>
+<p>Codes are hierarchical. A two-digit code describes a broad sector, and longer codes get more specific. The more specific the code, the more precise the count, but the more likely some data will be withheld to protect confidentiality in smaller areas. Check a few levels to see what is available.</p>
+<h2>County Business Patterns: who has employees</h2>
+<p><a href="https://www.census.gov/programs-surveys/cbp/about.html">County Business Patterns</a>, from the Census Bureau, is usually the first stop. According to the Census Bureau, it is an annual series covering establishments with paid employees, with the number of establishments, employment during the pay period including March 12, first-quarter payroll, and annual payroll.</p>
+<p>It is available by detailed NAICS industry at the national, state, county, metropolitan area, and ZIP code levels, among others.</p>
+<p>For market sizing, that means you can see how many establishments in a given industry operate in Maricopa County, roughly how many people they employ, and what they pay. Look at several years to see whether the count is rising or falling.</p>
+<p>A few cautions. CBP excludes some industries entirely, including crop and animal production, rail transportation, private households, public administration, and most government employers. And it counts establishments, meaning physical locations, not companies, so a business with five locations shows up five times.</p>
+<h2>Nonemployer Statistics: the one-person shops</h2>
+<p>County Business Patterns misses a large part of many markets: businesses with no employees at all.</p>
+<p><a href="https://www.census.gov/programs-surveys/nonemployer-statistics/about.html">Nonemployer Statistics</a> fills that gap. The Census Bureau describes nonemployers as businesses with no paid employees that are subject to federal income tax, most of them self-employed individuals operating unincorporated businesses. The data shows annual counts of these businesses and their receipts, by industry, for the nation, states, counties, and metropolitan areas.</p>
+<p>In some industries, independent operators make up a large share of the competition. In others, they barely register. Comparing nonemployer counts with County Business Patterns tells you which kind of market you are entering, and often who your real competitors are.</p>
+<h2>The Economic Census: the deeper benchmark</h2>
+<p>The <a href="https://www.census.gov/programs-surveys/economic-census/about.html">Economic Census</a> is the Census Bureau's most detailed look at American business. It is conducted every five years, for years ending in 2 and 7, and covers the number of establishments, employees, payroll, and sales or output, organized by industry.</p>
+<p>The most recent is the 2022 Economic Census, and the Census Bureau finished releasing its data in early 2026. That makes it a few years old, but it includes measures the annual series do not, most importantly sales and revenue by industry and geography. It is useful for estimating the total size of a market in dollars and the average revenue per business.</p>
+<h2>QCEW: the most current read on jobs and wages</h2>
+<p>The Bureau of Labor Statistics <a href="https://www.bls.gov/cew/">Quarterly Census of Employment and Wages</a> publishes a quarterly count of employment and wages reported by employers, covering more than 95 percent of U.S. jobs, with detail by industry and by county, metropolitan area, and state.</p>
+<p>Because it comes out quarterly, QCEW is more current than the annual Census series. We use it to check direction. Is employment in an industry growing in Maricopa County? Are wages rising faster here than elsewhere? It also helps with labor planning, since it shows what an industry pays locally.</p>
+<h2>Putting it together</h2>
+<p>Here is a simple way to combine the four, for a business considering expansion into Maricopa County:</p>
+<ol><li><strong>Count the competitors.</strong> Use County Business Patterns for establishments with employees and Nonemployer Statistics for independent operators.</li><li><strong>Count the customers.</strong> If you sell to businesses, look up your customers' industry codes in the same datasets. If you sell to consumers, add Census population and household data for the area.</li><li><strong>Estimate the dollars.</strong> Use the Economic Census for revenue per establishment and total sales in the industry.</li><li><strong>Check the direction.</strong> Use several years of CBP and recent QCEW quarters to see whether the market is growing.</li><li><strong>Compare.</strong> Run the same numbers for a few other markets. A count only means something next to another count.</li></ol>
+<p>All of these are available through <a href="https://data.census.gov">data.census.gov</a> and the BLS site, free.</p>
+<h2>What the data cannot tell you</h2>
+<p>Government data is a starting point, not an answer. It is published with a lag, it counts locations rather than market share, and it cannot tell you whether customers are happy with the businesses they use today.</p>
+<p>That last question takes conversations, not datasets. But an owner who walks into those conversations already knowing how many competitors exist, how big they are, and whether the market is growing will ask much better questions. It is part of the same discipline behind <a href="https://t47group.com/blog/how-we-decide-what-to-build-next/">how we decide what to build next</a>: know the ground before you start building on it.</p></article>
+<div class="tags"><span class="tag">Strategy</span><span class="tag">Market Research</span><span class="tag">Data</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder and operator. Twenty years scaling and exiting businesses across staffing, software, and consumer products. Based in Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Building something that belongs in the group?</h2><p>Partnerships, ventures, or a company you think fits the portfolio — we'd love to hear from you.</p>
+      <a class="btn" href="https://t47group.com/#contact">Get in touch</a></div>
+      <a class="backlink" href="https://t47group.com/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 T47 Group · Phoenix, AZ · All rights reserved.</div>
+  <div><a href="https://t47group.com/#portfolio">Portfolio</a> · <a href="https://t47group.com/xlabs/">Xsatori Labs</a> · <a href="https://t47group.com/blog/">Insights</a> · <a href="mailto:info@t47group.com">Contact</a></div>
+</div></footer>
+</body>
+</html>
